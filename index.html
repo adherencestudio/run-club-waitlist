@@ -92,8 +92,7 @@
         <p class="sub">Once events are confirmed in a city near you, you'll be the first to be notified.</p>
       </div>
 
-      <!-- Replace YOUR_FORM_ID with your Formspree form id (see instructions) -->
-      <form id="waitlistForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <form id="waitlistForm" method="POST">
         <div class="field">
           <label for="name">Full name</label>
           <input type="text" id="name" name="name" placeholder="Please enter your name." required>
@@ -136,6 +135,9 @@
   </div>
 
 <script>
+  // Paste your Google Apps Script Web App URL between the quotes (see setup steps).
+  var SHEETS_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL';
+
   var form = document.getElementById('waitlistForm');
   var formView = document.getElementById('formView');
   var successView = document.getElementById('successView');
@@ -148,17 +150,13 @@
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending…';
 
-    fetch(form.action, {
+    fetch(SHEETS_URL, {
       method: 'POST',
-      body: new FormData(form),
-      headers: { 'Accept': 'application/json' }
-    }).then(function (res) {
-      if (res.ok) {
-        formView.style.display = 'none';
-        successView.style.display = 'block';
-      } else {
-        throw new Error('bad response');
-      }
+      mode: 'no-cors',
+      body: new URLSearchParams(new FormData(form))
+    }).then(function () {
+      formView.style.display = 'none';
+      successView.style.display = 'block';
     }).catch(function () {
       errorMsg.style.display = 'block';
       submitBtn.disabled = false;
