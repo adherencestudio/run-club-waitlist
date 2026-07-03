@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adherence Run Club — Interest List</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #777;
+    --faint: #bbb;
+    --line: #e2e2e0;
+    --bg: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  .wrap { width: 100%; max-width: 440px; }
+  .brand { text-align: center; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--faint); font-weight: 600; margin-bottom: 28px; }
+  .head { text-align: center; margin-bottom: 28px; }
+  .title { font-size: clamp(28px, 8vw, 38px); font-weight: 600; letter-spacing: -0.5px; line-height: 1.05; margin: 0 0 12px; }
+  .sub { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 0; }
+
+  form { display: flex; flex-direction: column; gap: 18px; }
+  .field { display: flex; flex-direction: column; gap: 7px; }
+  label { font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--faint); font-weight: 600; }
+  input, select {
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 13px 14px;
+    width: 100%;
+    transition: border-color .15s ease;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  input::placeholder { color: #c4c4c4; }
+  input:focus, select:focus { outline: none; border-color: var(--ink); }
+  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23999' d='M6 8L0 0h12z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+
+  button {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    color: #fff;
+    background: var(--ink);
+    border: none;
+    border-radius: 8px;
+    padding: 15px;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: opacity .15s ease;
+  }
+  button:hover { opacity: 0.85; }
+  button:disabled { opacity: 0.5; cursor: default; }
+
+  .fine { font-size: 12px; color: var(--faint); text-align: center; line-height: 1.5; margin: 4px 0 0; }
+  .error { display: none; font-size: 13px; color: #c0392b; text-align: center; margin: 0; }
+
+  /* success state */
+  .success { display: none; text-align: center; padding: 20px 0; }
+  .success .check { width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 20px; }
+  .success h2 { font-size: clamp(26px, 7vw, 34px); font-weight: 600; letter-spacing: -0.5px; margin: 0 0 12px; }
+  .success h2 em { font-style: italic; }
+  .success p { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 0; }
+
+  .footer { text-align: center; margin-top: 36px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #d0d0d0; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">Adherence Run Club</div>
+
+    <!-- FORM -->
+    <div id="formView">
+      <div class="head">
+        <h1 class="title">Be the first to know.</h1>
+        <p class="sub">Once events are confirmed in a city near you, you'll be the first to be notified.</p>
+      </div>
+
+      <!-- Replace YOUR_FORM_ID with your Formspree form id (see instructions) -->
+      <form id="waitlistForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" placeholder="Please enter your name." required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Please enter a valid email." required>
+        </div>
+
+        <div class="field">
+          <label for="instagram">Instagram handle <span style="text-transform:none;letter-spacing:0;color:#ccc;">(optional)</span></label>
+          <input type="text" id="instagram" name="instagram" placeholder="@yourhandle">
+        </div>
+
+        <div class="field">
+          <label for="city">City you're interested in</label>
+          <select id="city" name="city">
+            <option value="Any / all cities">Notify me about all cities</option>
+            <option value="Los Angeles">Los Angeles</option>
+            <option value="New York">New York</option>
+            <option value="Seoul">Seoul</option>
+            <option value="Tokyo">Tokyo</option>
+          </select>
+        </div>
+
+        <button type="submit" id="submitBtn">Notify me &rarr;</button>
+        <p class="error" id="errorMsg">Something went wrong. Please try again.</p>
+      </form>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success" id="successView">
+      <div class="check">&#10003;</div>
+      <h2>You're on the <em>list.</em></h2>
+      <p>We'll email you the moment a run opens in your city. Keep an eye on your inbox.</p>
+    </div>
+
+    <div class="footer">Adherence Studio</div>
+  </div>
+
+<script>
+  var form = document.getElementById('waitlistForm');
+  var formView = document.getElementById('formView');
+  var successView = document.getElementById('successView');
+  var errorMsg = document.getElementById('errorMsg');
+  var submitBtn = document.getElementById('submitBtn');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    errorMsg.style.display = 'none';
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    }).then(function (res) {
+      if (res.ok) {
+        formView.style.display = 'none';
+        successView.style.display = 'block';
+      } else {
+        throw new Error('bad response');
+      }
+    }).catch(function () {
+      errorMsg.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = 'Notify me &rarr;';
+    });
+  });
+</script>
+</body>
+</html>
